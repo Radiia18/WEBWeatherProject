@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ===== ПАЛИТРА =====
+   Оттенки из твоих двух палитр. Каждому элементу — свой оттенок,
+   чтобы страница не была одного розового цвета.
+   Эти же переменные = Color styles в Figma. */
+:root {
+  --page: #f8e0e0;        /* фон страницы */
+  --card: #f9f0f1;        /* главная карточка */
+  --cream: #f6f4f0;       /* creme de la creme: поля, список, дни прогноза */
+  --blush-light: #fde4e8; /* блок «Что надеть» */
+  --pink-soft: #f9d3d7;   /* блок «Зонт», сегодняшний день */
+  --pink-mid: #ecbdc8;    /* вторичная кнопка */
+  --rose-petal: #e6cbce;  /* рамки и линии */
+  --muted-pink: #d5a9ae;  /* hover, значки */
+  --blush: #c4878e;       /* главная кнопка, сердечко */
+  --choco: #b29187;       /* choco mousse: подписи, фокус */
+
+  --text: #3b2a2d;
+  --muted: #7d6468;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.card {
+  width: min(900px, 94vw);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 28px auto;
+  border: 1px solid var(--rose-petal);
+}
+
+h1 { margin: 0 0 18px; font-size: 28px; }
+h2 { margin: 0; font-size: 24px; }
+h3 { margin: 22px 0 10px; font-size: 16px; color: var(--muted); font-weight: 600; }
+
+/* ===== Поиск ===== */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rose-petal);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--blush);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover { background: var(--muted-pink); }
+
+.btn-soft {
+  background: var(--pink-mid);
+}
+
+.btn-soft:hover { background: var(--pink-soft); }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--choco);
+  outline-offset: 2px;
+}
+
+/* ===== Список избранных ===== */
+.block { margin-top: 4px; }
+
+.fav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream);
+  border: 1px solid var(--rose-petal);
+  border-radius: 14px;
+  padding: 4px 8px 4px 4px;
+}
+
+.fav-item:hover { background: var(--blush-light); }
+
+.fav-open {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.fav-name { font-weight: 600; }
+.fav-country { font-size: 13px; color: var(--muted); }
+
+.fav-temp {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fav-remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.fav-remove:hover { background: var(--pink-soft); }
+
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+/* ===== Результат ===== */
+.hidden { display: none; }
+
+#loader {
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 14px;
+}
+
+.fav {
+  border: 1px solid var(--rose-petal);
+  background: var(--cream);
+  color: var(--blush);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fav.active {
+  background: var(--blush);
+  border-color: var(--blush);
+  color: var(--cream);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.temp {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.meta { line-height: 1.85; }
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  color: #7f1d1d;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+}
+
+/* ===== Советы ===== */
+.advice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.advice-item {
+  border-radius: 14px;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+.advice-item:nth-child(1) { background: var(--blush-light); }
+.advice-item:nth-child(2) { background: var(--pink-soft); }
+
+.advice-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ===== Прогноз ===== */
+.forecast {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.card-day {
+  background: var(--cream);
+  border: 1px solid var(--rose-petal);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+/* Сегодняшний день чуть темнее остальных */
+.card-day.today {
+  background: var(--pink-soft);
+  border-color: var(--muted-pink);
+}
+
+.card-day .date { font-size: 14px; color: var(--muted); }
+.card-day .emoji { font-size: 22px; }
+.card-day .text { font-size: 14px; }
+.card-day .temps { font-weight: 600; }
+
+.footnote {
+  text-align: center;
+  padding: 0 0 16px;
+  color: var(--muted);
+}
+
+.footnote a { color: var(--muted); }
+
+/* ===== Телефон ===== */
+@media (max-width: 680px) {
+  .card { padding: 20px; }
+  .controls { flex-wrap: wrap; }
+  .controls input { flex-basis: 100%; }
+  .row { grid-template-columns: 1fr; }
+  .temp { font-size: 56px; }
+  .advice { grid-template-columns: 1fr; }
+  .forecast { grid-template-columns: repeat(2, 1fr); }
+}

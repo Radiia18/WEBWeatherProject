@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+
+    <!-- 1. Шапка -->
+    <header class="top">
+      <h1>Прогноз погоды</h1>
+    </header>
+
+    <!-- 2. Поиск -->
+    <div class="controls">
+      <input id="cityInput" placeholder="Введите город (например, Bishkek)" />
+      <button id="searchBtn" class="btn">Искать</button>
+      <button id="geoBtn" class="btn btn-soft" title="Определить мой город">Моё место</button>
+    </div>
+
+    <!-- 3. Список избранных городов -->
+    <section class="block">
+      <h3>Избранные города</h3>
+      <ul id="favList" class="fav-list"></ul>
+    </section>
+
+    <div id="loader" class="hidden">Загрузка…</div>
+    <div id="error" class="error hidden"></div>
+
+    <!-- 4. Результат -->
+    <section id="result" class="hidden">
+      <div class="title-row">
+        <h2 id="cityName"></h2>
+        <button id="favBtn" class="fav" aria-label="Добавить в избранное или убрать">♡</button>
+      </div>
+
+      <div class="row">
+        <div class="temp"><span id="temperature"></span></div>
+        <div class="meta">
+          <div>Погода: <span id="weatherText"></span> <span id="weatherEmoji"></span></div>
+          <div>Ощущается как: <span id="feels"></span></div>
+          <div>Ветер: <span id="wind"></span> м/с</div>
+          <div>Влажность: <span id="humidity"></span>%</div>
+          <div>Часовой пояс: <span id="timezone"></span></div>
+          <div class="small">Обновлено: <span id="updated"></span></div>
+        </div>
+      </div>
+
+      <!-- 5. Советы -->
+      <h3>Советы на сегодня</h3>
+      <div class="advice">
+        <div class="advice-item">
+          <div class="advice-title">Что надеть</div>
+          <div id="clothesText"></div>
+        </div>
+        <div class="advice-item">
+          <div class="advice-title">Зонт</div>
+          <div id="umbrellaText"></div>
+        </div>
+      </div>
+
+      <!-- 6. Прогноз -->
+      <h3>Прогноз на 5 дней</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (ключ не требуется)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
